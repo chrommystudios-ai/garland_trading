@@ -1,0 +1,15 @@
+export const BRAND_CONFIG = {
+  nameEN: 'Garland Trading',
+  nameAR: 'Garland Trading',
+  taglineEN: 'Silver, considered.',
+  taglineAR: 'الفضة، بتأمل.',
+  locationEN: 'Alserkal Avenue & Gold & Diamond Park, Dubai, UAE',
+  locationAR: 'السركال أفنيو وحديقة الذهب والألماس، دبي، الإمارات',
+  hoursEN: 'Monday – Sunday, 10:00 AM – 9:00 PM',
+  hoursAR: 'الإثنين – الأحد، ١٠:٠٠ صباحاً – ٩:٠٠ مساءً',
+  phoneDisplay: '+971 4 321 8900',
+  whatsappNumber: '971501234567',
+  email: 'concierge@garlandtrading.ae',
+  instagramUrl: 'https://instagram.com',
+  mapsUrl: 'https://maps.google.com/?q=Gold+and+Diamond+Park+Dubai',
+} as const;

@@ -1,0 +1,133 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  --bg-primary: #EFE6D8;
+  --bg-soft: #F6F0E6;
+  --bg-card: #FAF6EE;
+  --bg-deep: #14213D;
+  --bg-deep-2: #1B2B4F;
+  --fg-primary: #14213D;
+  --fg-secondary: #3E4C6B;
+  --fg-muted: #7A839A;
+  --fg-on-dark: #F3EBDD;
+  --accent-blue: #2F4B8A;
+  --accent-pink: #E8C9C1;
+  --line: rgba(20, 33, 61, 0.14);
+  --line-on-dark: rgba(243, 235, 221, 0.18);
+  --silver: #A9AFB8;
+  --skeleton-start: #E6DCCB;
+  --skeleton-end: #F2EADC;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-soft: var(--bg-soft);
+  --color-bg-card: var(--bg-card);
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-deep-2: var(--bg-deep-2);
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-on-dark: var(--fg-on-dark);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-pink: var(--accent-pink);
+  --color-line: var(--line);
+  --color-line-on-dark: var(--line-on-dark);
+  --color-silver: var(--silver);
+  --font-serif: 'Jost', sans-serif;
+  --font-sans: 'Jost', sans-serif;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+::selection {
+  background-color: var(--fg-primary);
+  color: var(--fg-on-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+.hairline-dark {
+  border-color: var(--line-on-dark);
+}
+
+@keyframes pearl-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pearl-skeleton {
+  background-color: var(--skeleton-start);
+  animation: pearl-pulse 2.4s ease-in-out infinite;
+}
+
+.maison-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.maison-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[dir='rtl'] .maison-underline::after {
+  transform-origin: right;
+}
+
+.maison-underline:hover::after,
+.group:hover .maison-underline::after {
+  transform: scaleX(1);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fg-primary);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
