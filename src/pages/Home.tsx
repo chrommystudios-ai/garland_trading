@@ -31,9 +31,17 @@ export default function Home() {
   const smallCategories = categories.filter((c) => c.slug !== 'coins' && c.slug !== 'bars');
   const coinImage = 'https://ik.imagekit.io/chrommystudios/coin.jpeg';
   const barImage = 'https://ik.imagekit.io/chrommystudios/bar.jpeg';
-  const featuredProducts = getFeaturedProducts();
-  const featuredItems: FlexCarouselItem[] = featuredProducts.map((product, i) => ({
-    src: i % 2 === 0 ? coinImage : barImage,
+  const categoryOrder = ['men', 'women', 'pooja', 'novelties', 'coins', 'bars'] as const;
+  const featuredProducts = [...getFeaturedProducts()].sort(
+    (a, b) => categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category),
+  );
+  const featuredItems: FlexCarouselItem[] = featuredProducts.map((product) => ({
+    src:
+      product.category === 'coins'
+        ? coinImage
+        : product.category === 'bars'
+          ? barImage
+          : product.images[0],
     alt: product.nameEN,
     title: product.nameEN,
     subtitle: product.priceAED
@@ -50,13 +58,7 @@ export default function Home() {
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.45 }}
-      className="bg-bg-primary text-fg-primary"
-    >
+    <div className="bg-bg-primary text-fg-primary">
       {/* 1 & 2 & 3: Hero */}
       <Hero />
 
@@ -271,6 +273,6 @@ export default function Home() {
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}
       />
-    </motion.div>
+    </div>
   );
 }
