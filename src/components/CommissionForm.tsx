@@ -1,8 +1,6 @@
 import { useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
 
 export default function CommissionForm() {
-  const { t } = useLanguage();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [pieceType, setPieceType] = useState('pendant');
@@ -25,16 +23,13 @@ export default function CommissionForm() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
           <p className="text-[11px] uppercase tracking-[0.22em] text-fg-muted mb-4">
-            {t('BESPOKE ATELIER', 'تصميم خاص')}
+            BESPOKE ATELIER
           </p>
           <h2 className="font-[var(--font-serif)] text-4xl md:text-5xl text-fg-primary">
-            {t('Begin a Commission', 'ابدأ تصميماً خاصاً')}
+            Begin a Commission
           </h2>
           <p className="text-sm text-fg-muted mt-4 leading-relaxed max-w-sm">
-            {t(
-              'Every bespoke work is sculpted in our Dubai atelier. Share your requirements below for a private consultation. (Demo form)',
-              'يتم تنفيذ كل قطعة مخصصة في دارنا بدبي. شاركنا متطلباتك أدناه لحجز استشارة خاصة. (نموذج تجريبي)'
-            )}
+            Every bespoke work is sculpted in our Dubai atelier. Share your requirements below for a private consultation. (Demo form)
           </p>
         </div>
 
@@ -43,7 +38,7 @@ export default function CommissionForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-[10px] uppercase tracking-[0.22em] text-fg-muted mb-2">
-                  {t('Name', 'الاسم')}
+                  Name
                 </label>
                 <input
                   type="text"
@@ -56,7 +51,7 @@ export default function CommissionForm() {
 
               <div>
                 <label className="block text-[10px] uppercase tracking-[0.22em] text-fg-muted mb-2">
-                  {t('Phone / WhatsApp', 'رقم الهاتف / واتساب')}
+                  Phone / WhatsApp
                 </label>
                 <input
                   type="tel"
@@ -69,23 +64,23 @@ export default function CommissionForm() {
 
               <div>
                 <label className="block text-[10px] uppercase tracking-[0.22em] text-fg-muted mb-2">
-                  {t('Piece Type', 'نوع القطعة')}
+                  Piece Type
                 </label>
                 <select
                   value={pieceType}
                   onChange={(e) => setPieceType(e.target.value)}
                   className="w-full bg-bg-card border-b hairline py-2.5 text-sm text-fg-primary focus:border-accent-blue outline-none cursor-pointer"
                 >
-                  <option value="pendant">{t('Arabic Calligraphy Pendant', 'قلادة خط عربي')}</option>
-                  <option value="bar">{t('Engraved Commemorative Bar', 'سبيكة محفورة')}</option>
-                  <option value="ring">{t('Bespoke Signet Ring', 'خاتم ختم مخصص')}</option>
-                  <option value="object">{t('Ceremonial or Desk Object', 'قطعة احتفالية أو مكتبية')}</option>
+                  <option value="pendant">Arabic Calligraphy Pendant</option>
+                  <option value="bar">Engraved Commemorative Bar</option>
+                  <option value="ring">Bespoke Signet Ring</option>
+                  <option value="object">Ceremonial or Desk Object</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-[10px] uppercase tracking-[0.22em] text-fg-muted mb-2">
-                  {t('Budget (AED)', 'الميزانية (درهم)')}
+                  Budget (AED)
                 </label>
                 <select
                   value={budget}
@@ -102,7 +97,7 @@ export default function CommissionForm() {
 
             <div>
               <label className="block text-[10px] uppercase tracking-[0.22em] text-fg-muted mb-2">
-                {t('Description', 'الوصف')}
+                Description
               </label>
               <textarea
                 rows={3}
@@ -115,10 +110,10 @@ export default function CommissionForm() {
 
             <div>
               <label className="block text-[10px] uppercase tracking-[0.22em] text-fg-muted mb-2">
-                {t('Reference Image', 'صورة مرجعية')}
+                Reference Image
               </label>
               <label className="inline-block border hairline px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-fg-primary cursor-pointer hover:bg-bg-soft transition-colors">
-                <span>{fileName || t('Attach Reference', 'إرفاق صورة')}</span>
+                <span>{fileName || 'Attach Reference'}</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -131,18 +126,15 @@ export default function CommissionForm() {
             <div className="pt-2">
               <button
                 type="submit"
-                className="px-8 py-3.5 bg-fg-primary text-fg-on-dark text-[11px] uppercase tracking-[0.22em] cursor-pointer hover:bg-accent-blue transition-colors"
+                className="px-8 py-3.5 bg-fg-primary text-fg-on-primary text-[11px] uppercase tracking-[0.22em] cursor-pointer hover:bg-accent-blue transition-colors"
               >
-                {t('Submit Request', 'إرسال الطلب')}
+                Submit Request
               </button>
             </div>
 
             {submitted && (
               <p className="text-sm text-fg-primary pt-2 border-t hairline">
-                {t(
-                  'Thank you. Your commission inquiry has been recorded for demonstration.',
-                  'شكراً لك. تم تسجيل طلب التصميم الخاص للعرض التجريبي.'
-                )}
+                Thank you. Your commission inquiry has been recorded for demonstration.
               </p>
             )}
           </form>

@@ -1,10 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useLanguage } from '../context/LanguageContext';
 
 export default function NotFound() {
-  const { t } = useLanguage();
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -13,19 +10,16 @@ export default function NotFound() {
     >
       <p className="text-[11px] uppercase tracking-[0.22em] text-fg-muted mb-4">404</p>
       <h1 className="font-[var(--font-serif)] text-5xl md:text-7xl text-fg-primary">
-        {t('Page Not Found', 'الصفحة غير موجودة')}
+        Page Not Found
       </h1>
       <p className="text-sm text-fg-muted mt-4 max-w-md">
-        {t(
-          'The collection or page you are looking for is not available.',
-          'المجموعة أو الصفحة المطلوبة غير متوفرة حالياً.'
-        )}
+        The collection or page you are looking for is not available.
       </p>
       <Link
         to="/"
         className="mt-8 text-[11px] uppercase tracking-[0.22em] text-fg-primary maison-underline"
       >
-        {t('Return to Garland Trading', 'العودة إلى الرئيسية')}
+        Return to Garland Trading
       </Link>
     </motion.div>
   );

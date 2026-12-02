@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { X } from 'lucide-react';
 
 interface GalleryProps {
   images: [string, string, string];
   alt: string;
+  onClose?: () => void;
 }
 
-export default function Gallery({ images, alt }: GalleryProps) {
+export default function Gallery({ images, alt, onClose }: GalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [zoomOrigin, setZoomOrigin] = useState('center center');
   const [isZoomed, setIsZoomed] = useState(false);
@@ -75,29 +76,19 @@ export default function Gallery({ images, alt }: GalleryProps) {
           />
         </AnimatePresence>
 
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            handlePrev();
-          }}
-          aria-label="Previous image"
-          className="absolute start-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-bg-card/90 border hairline text-fg-primary flex items-center justify-center cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4 rtl:rotate-180" strokeWidth={1.2} />
-        </button>
-
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            handleNext();
-          }}
-          aria-label="Next image"
-          className="absolute end-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-bg-card/90 border hairline text-fg-primary flex items-center justify-center cursor-pointer"
-        >
-          <ChevronRight className="w-4 h-4 rtl:rotate-180" strokeWidth={1.2} />
-        </button>
+        {onClose && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
+            aria-label="Close modal"
+            className="absolute end-3 top-3 z-20 flex h-9 w-9 items-center justify-center border hairline bg-bg-card/90 text-fg-primary cursor-pointer lg:hidden"
+          >
+            <X className="w-4 h-4" strokeWidth={1.2} />
+          </button>
+        )}
       </div>
 
       {/* 3 Small Thumbnails Beneath */}

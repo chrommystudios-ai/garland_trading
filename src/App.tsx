@@ -1,10 +1,8 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
-import { LanguageProvider } from './context/LanguageContext';
 import { useLenisScroll } from './hooks/useLenisScroll';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import WhatsAppButton from './components/WhatsAppButton';
 import Home from './pages/Home';
 import CategoryPage from './pages/CategoryPage';
 import NotFound from './pages/NotFound';
@@ -26,13 +24,11 @@ function AppRoutes() {
             <Route path="/women" element={<CategoryPage slug="women" />} />
             <Route path="/pooja" element={<CategoryPage slug="pooja" />} />
             <Route path="/novelties" element={<CategoryPage slug="novelties" />} />
-            <Route path="/custom" element={<CategoryPage slug="custom" />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AnimatePresence>
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   );
 }
@@ -40,9 +36,7 @@ function AppRoutes() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <LanguageProvider>
-        <AppRoutes />
-      </LanguageProvider>
+      <AppRoutes />
     </MotionConfig>
   );
 }

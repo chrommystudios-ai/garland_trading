@@ -1,45 +1,49 @@
 import { motion } from 'framer-motion';
-import { useLanguage } from '../context/LanguageContext';
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
 export default function Hero() {
-  const { t } = useLanguage();
-
   const scrollToCollection = () => {
     document.getElementById('coins-bars')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section className="relative min-h-screen bg-bg-primary pt-16 flex items-stretch overflow-hidden">
-      <div className="w-full px-[6vw] lg:px-[8vw] py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left 5 Columns */}
-        <div className="lg:col-span-5 flex flex-col justify-center">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="text-[11px] uppercase tracking-[0.22em] text-fg-muted mb-8"
-          >
-            {t('SILVER 999 · DUBAI', 'فضة ٩٩٩ · دبي')}
-          </motion.p>
+    <section className="relative min-h-[100svh] overflow-hidden pt-16">
+      <div className="absolute inset-0 bg-[#070709]">
+        <img
+          src="/hero.png"
+          alt=""
+          className="h-full w-full object-cover object-[70%_center] sm:object-center"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,9,0.1)_0%,rgba(7,7,9,0.3)_42%,rgba(7,7,9,0.92)_100%)] md:hidden"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(7,7,9,0.72)_0%,rgba(7,7,9,0.36)_34%,rgba(7,7,9,0.08)_68%,transparent_100%)] md:block"
+          aria-hidden="true"
+        />
+      </div>
 
-          <h1 className="font-[var(--font-serif)] text-[13vw] sm:text-[9vw] lg:text-[6.8vw] leading-[0.94] tracking-[-0.02em] text-fg-primary">
+      <div className="relative z-10 flex min-h-[calc(100svh-4rem)] w-full items-end px-[6vw] pb-24 pt-14 md:items-center md:pb-0 lg:px-[8vw] lg:py-16">
+        <div className="max-w-3xl">
+          <h1 className="font-[var(--font-serif)] text-[15vw] leading-[0.9] tracking-[-0.02em] text-white sm:text-[10vw] lg:text-[6.8vw]">
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
               className="block"
             >
-              {t('Silver,', 'الفضة،')}
+              The Art
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.24, ease: EASE }}
-              className="block italic"
+              className="block"
             >
-              {t('considered.', 'بتأمل.')}
+              of Silver
             </motion.span>
           </h1>
 
@@ -47,65 +51,27 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.36, ease: EASE }}
-            className="text-sm text-fg-muted mt-8 max-w-sm leading-relaxed"
+            className="mt-6 max-w-sm text-sm leading-relaxed text-zinc-300 md:mt-8"
           >
-            {t(
-              'Assay-certified bullion and quiet sterling objects crafted for our Dubai house.',
-              'سبائك معتمدة وقطع فضة إسترلينية مصاغة بهدوء وأناقة لدارنا في دبي.'
-            )}
+            Discover thoughtfully crafted sterling silver jewellery, timeless collections and distinctive silver creations from Sharjah.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.48, ease: EASE }}
-            className="mt-10"
+            className="mt-8 md:mt-10"
           >
             <button
               type="button"
               onClick={scrollToCollection}
-              className="text-[11px] uppercase tracking-[0.22em] text-fg-primary maison-underline cursor-pointer"
+              className="maison-underline cursor-pointer text-[11px] uppercase tracking-[0.22em] text-white"
             >
-              {t('Discover the Collection', 'اكتشف المجموعة')}
+              Discover the Collection
             </button>
           </motion.div>
         </div>
-
-        {/* Right 7 Columns: Tall Editorial Photo with Clip-Path Wipe */}
-        <div className="lg:col-span-7 relative ms-auto h-[36vh] min-h-[260px] w-full max-w-[480px] lg:h-[46vh] lg:max-h-[540px]">
-          <motion.div
-            initial={{ clipPath: 'inset(100% 0 0 0)' }}
-            animate={{ clipPath: 'inset(0% 0 0 0)' }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
-            className="relative w-full h-full overflow-hidden bg-bg-card"
-          >
-            <img
-              src="/hero-silver-bars.webp"
-              alt="Fine silver bars in a vault"
-              className="w-full h-full object-cover"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 bg-bg-deep/10"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-4 border border-fg-on-dark/20"
-              aria-hidden="true"
-            />
-          </motion.div>
-        </div>
       </div>
-
-      {/* Slim Vertical Text "Scroll" at the Edge */}
-      <button
-        type="button"
-        onClick={scrollToCollection}
-        aria-label="Scroll to collection"
-        className="hidden lg:block absolute bottom-10 end-6 text-[10px] uppercase tracking-[0.25em] text-fg-muted hover:text-accent-blue transition-colors cursor-pointer"
-        style={{ writingMode: 'vertical-rl' }}
-      >
-        {t('Scroll', 'تمرير')}
-      </button>
     </section>
   );
 }

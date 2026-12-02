@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
 import SilverImage from './SilverImage';
 import type { CategoryInfo } from '../types/product';
 
@@ -14,8 +13,7 @@ interface CategoryTileProps {
 }
 
 export default function CategoryTile({ category, count, className = '' }: CategoryTileProps) {
-  const { lang, t } = useLanguage();
-  const title = lang === 'ar' ? category.nameAR : category.nameEN;
+  const title = category.nameEN;
 
   return (
     <Link
@@ -41,8 +39,8 @@ export default function CategoryTile({ category, count, className = '' }: Catego
       </h3>
 
       <div className="mt-2 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-fg-muted">
-        <span>{t(`${count} pieces`, `${count} قطع`)}</span>
-        <ArrowRight className="w-3.5 h-3.5 text-fg-primary rtl:rotate-180" strokeWidth={1.2} />
+        <span>{count} pieces</span>
+        <ArrowRight className="w-3.5 h-3.5 text-fg-primary" strokeWidth={1.2} />
       </div>
     </Link>
   );

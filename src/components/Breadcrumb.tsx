@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../context/LanguageContext';
 
 interface BreadcrumbItem {
   label: string;
@@ -7,8 +6,6 @@ interface BreadcrumbItem {
 }
 
 export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
-  const { isRTL } = useLanguage();
-
   return (
     <nav aria-label="Breadcrumb" className="pb-6 border-b hairline">
       <ol className="flex items-center flex-wrap gap-2 text-[11px] uppercase tracking-[0.22em] text-fg-muted">
@@ -16,7 +13,7 @@ export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
           const isLast = idx === items.length - 1;
           return (
             <li key={item.label} className="flex items-center gap-2">
-              {idx > 0 && <span>{isRTL ? '\\' : '/'}</span>}
+              {idx > 0 && <span>/</span>}
               {item.href && !isLast ? (
                 <Link to={item.href} className="hover:text-accent-blue transition-colors">
                   {item.label}
