@@ -19,13 +19,12 @@ export default function SilverImage({ src, alt, className = '' }: SilverImagePro
       <img
         src={error ? FALLBACK_SVG : src}
         alt={alt}
-        loading="lazy"
         onLoad={() => setLoaded(true)}
         onError={() => {
           setError(true);
           setLoaded(true);
         }}
-        className={`w-full h-full object-cover transition-all duration-[1400ms] ease-out ${
+        className={`block w-full h-full object-cover transition-all duration-[1400ms] ease-out ${
           loaded ? 'opacity-100 blur-0' : 'opacity-0 blur-sm'
         } ${className}`}
       />

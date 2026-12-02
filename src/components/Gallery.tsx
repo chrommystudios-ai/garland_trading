@@ -53,7 +53,7 @@ export default function Gallery({ images, alt, onClose }: GalleryProps) {
     <div className="flex flex-col h-full bg-bg-card p-6 md:p-10 justify-between">
       {/* Main Image */}
       <div
-        className="relative flex-1 min-h-[300px] md:min-h-[420px] w-full overflow-hidden bg-bg-soft cursor-zoom-in"
+        className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[420px] w-full overflow-hidden bg-bg-soft cursor-zoom-in"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onTouchStart={handleTouchStart}

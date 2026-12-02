@@ -21,10 +21,9 @@ export default function CategoryTile({ category, count, className = '' }: Catego
       className={`group block py-6 md:py-8 px-4 md:px-6 ${className}`}
     >
       <motion.div
-        initial={{ clipPath: 'inset(100% 0 0 0)' }}
-        whileInView={{ clipPath: 'inset(0% 0 0 0)' }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, ease: EASE }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: EASE }}
         className="aspect-[3/4] w-full overflow-hidden mb-5"
       >
         <SilverImage

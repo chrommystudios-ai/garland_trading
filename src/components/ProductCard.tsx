@@ -24,10 +24,9 @@ export default function ProductCard({ product, onSelect, view = 'large' }: Produ
       className={`group cursor-pointer ${isList ? 'flex flex-row items-center gap-6' : 'flex flex-col'}`}
     >
       <motion.div
-        initial={{ clipPath: 'inset(100% 0 0 0)' }}
-        whileInView={{ clipPath: 'inset(0% 0 0 0)' }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.9, ease: EASE }}
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: EASE }}
         className={`overflow-hidden bg-bg-card ${
           isList ? 'aspect-[4/3] w-2/5 shrink-0 sm:w-1/3' : 'aspect-[3/4] w-full'
         }`}

@@ -50,7 +50,7 @@ export default function FeatureTile({ category }: FeatureTileProps) {
       <motion.div
         initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.06 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, margin: '-40px' }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: reduceMotion ? 0.2 : 0.9, ease: [0.23, 1, 0.32, 1] }}
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
