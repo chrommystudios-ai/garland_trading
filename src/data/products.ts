@@ -1,5 +1,8 @@
 import type { CategorySlug, Product } from '../types/product';
 
+const GARLAND_TRADING_IMAGE =
+  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"%3E%3Crect width="800" height="1000" fill="%23FAF6EE"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%237A839A" font-family="Jost%2C sans-serif" font-size="18" letter-spacing="6"%3EGARLAND TRADING%3C/text%3E%3C/svg%3E';
+
 export const products: Product[] = [
   // ── COINS (3) ────────────────────────────────────────────────────────────────
   {
@@ -16,9 +19,9 @@ export const products: Product[] = [
     descriptionEN:
       'Struck in 999 fine silver with a micro-engraved Dubai skyline relief and mirror-polished field.',
     images: [
-      'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1000&q=85',
-      'https://images.unsplash.com/photo-1611517135513-eb680a0c5a7b?w=1000&q=85',
-      'https://images.unsplash.com/photo-1621981386829-9b458a2cddde?w=1000&q=85',
+      GARLAND_TRADING_IMAGE,
+      GARLAND_TRADING_IMAGE,
+      GARLAND_TRADING_IMAGE,
     ],
     isFeatured: true,
   },
@@ -36,9 +39,9 @@ export const products: Product[] = [
     descriptionEN:
       'High-relief 2oz pure silver collector coin celebrating Arabian falconry with frosted feather detailing.',
     images: [
-      'https://images.unsplash.com/photo-1607292803062-5b8ff0531b88?w=1000&q=85',
-      'https://images.unsplash.com/photo-1624365168968-f283d506c6b6?w=1000&q=85',
-      'https://images.unsplash.com/photo-1618403088890-3d9ff6f4c8b4?w=1000&q=85',
+      GARLAND_TRADING_IMAGE,
+      GARLAND_TRADING_IMAGE,
+      GARLAND_TRADING_IMAGE,
     ],
     isFeatured: false,
   },
@@ -56,9 +59,9 @@ export const products: Product[] = [
     descriptionEN:
       'Limited-edition 5oz exhibition medallion presented in a black lacquer vault case with numbered certificate.',
     images: [
-      'https://images.unsplash.com/photo-1543699565-003b8adda5fc?w=1000&q=85',
-      'https://images.unsplash.com/photo-1610375461246-83df859d849d?w=1000&q=85',
-      'https://images.unsplash.com/photo-1607292803062-5b8ff0531b88?w=1000&q=85',
+      GARLAND_TRADING_IMAGE,
+      GARLAND_TRADING_IMAGE,
+      GARLAND_TRADING_IMAGE,
     ],
     isFeatured: false,
   },
