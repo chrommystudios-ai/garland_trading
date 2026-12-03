@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, ChevronDown, Check, List, LayoutGrid, Grid3x3 } from 'lucide-react';
+import { ArrowRight, ChevronDown, Check, LayoutGrid, Grid3x3 } from 'lucide-react';
 import Breadcrumb from '../components/Breadcrumb';
 import ProductCard from '../components/ProductCard';
 import type { ProductView } from '../components/ProductCard';
@@ -26,7 +26,7 @@ export default function CategoryPage({ slug }: CategoryPageProps) {
   const category = categories.find((c) => c.slug === slug)!;
   const rawProducts = useMemo(() => getProductsByCategory(slug), [slug]);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
-  const [view, setView] = useState<ProductView>('large');
+  const [view, setView] = useState<ProductView>('medium');
   const [sortOpen, setSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement>(null);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(() => {
@@ -63,8 +63,7 @@ export default function CategoryPage({ slug }: CategoryPageProps) {
   ];
   const activeSortLabel = sortOptions.find((option) => option.value === sortBy)?.label ?? '';
 
-  const viewOptions: { value: ProductView; Icon: typeof List; label: string }[] = [
-    { value: 'list', Icon: List, label: 'List view' },
+  const viewOptions: { value: ProductView; Icon: typeof Grid3x3; label: string }[] = [
     { value: 'medium', Icon: Grid3x3, label: 'Medium view' },
     { value: 'large', Icon: LayoutGrid, label: 'Large view' },
   ];
@@ -187,11 +186,9 @@ export default function CategoryPage({ slug }: CategoryPageProps) {
       {/* Product Arrangement */}
       <div
         className={`pt-14 pb-10 grid items-start ${
-          view === 'list'
-            ? 'grid-cols-1 gap-6 lg:gap-8'
-            : view === 'medium'
-              ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8'
-              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14'
+          view === 'medium'
+            ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8'
+            : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-14'
         }`}
       >
         {sortedProducts.map((product) => (

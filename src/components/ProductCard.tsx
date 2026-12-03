@@ -4,7 +4,7 @@ import type { Product } from '../types/product';
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
-export type ProductView = 'list' | 'medium' | 'large';
+export type ProductView = 'medium' | 'large';
 
 interface ProductCardProps {
   product: Product;
@@ -12,24 +12,21 @@ interface ProductCardProps {
   view?: ProductView;
 }
 
-export default function ProductCard({ product, onSelect, view = 'large' }: ProductCardProps) {
+export default function ProductCard({ product, onSelect, view = 'medium' }: ProductCardProps) {
   const title = product.nameEN;
 
-  const isList = view === 'list';
   const isMedium = view === 'medium';
 
   return (
     <article
       onClick={() => onSelect(product)}
-      className={`group cursor-pointer ${isList ? 'flex flex-row items-center gap-6' : 'flex flex-col'}`}
+      className="group cursor-pointer flex flex-col"
     >
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className={`overflow-hidden bg-bg-card ${
-          isList ? 'aspect-[4/3] w-2/5 shrink-0 sm:w-1/3' : 'aspect-[3/4] w-full'
-        }`}
+        className="overflow-hidden bg-bg-card aspect-[3/4] w-full"
       >
         <SilverImage
           src={product.images[0]}
@@ -38,7 +35,7 @@ export default function ProductCard({ product, onSelect, view = 'large' }: Produ
         />
       </motion.div>
 
-      <div className={`flex flex-col gap-1.5 ${isList ? 'flex-1' : 'pt-5'}`}>
+      <div className="flex flex-col gap-1.5 pt-5">
         <h3
           className={`font-[var(--font-serif)] text-fg-primary ${
             isMedium ? 'text-xl' : 'text-2xl'

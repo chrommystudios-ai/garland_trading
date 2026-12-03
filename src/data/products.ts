@@ -128,17 +128,17 @@ export const products: Product[] = [
   // ── MEN (3) ──────────────────────────────────────────────────────────────────
   {
     id: 'men-1',
-    slug: 'obsidian-silver-cufflinks',
+    slug: 'silver-watch',
     category: 'men',
-    nameEN: 'Obsidian Silver Cufflinks',
+    nameEN: 'Silver Watch',
     priceAED: 540,
     weightGrams: 18,
     purity: '925',
-    dimensions: '18mm × 18mm',
+    dimensions: '40mm Case',
     finish: 'Brushed & Rhodium',
     sku: 'AH-MN-001',
     descriptionEN:
-      'Architectural square 925 sterling silver cufflinks inlaid with matte black onyx for evening tailoring.',
+      'Refined 925 sterling silver timepiece crafted with a brushed dial and polished case for everyday and evening wear.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Men/Mens%20-%20Watches.png?updatedAt=1796218129526',
       'https://ik.imagekit.io/chrommystudios/Men/Mens%20-%20Watches.png?updatedAt=1796218129526',
@@ -148,17 +148,17 @@ export const products: Product[] = [
   },
   {
     id: 'men-2',
-    slug: 'heritage-curb-bracelet',
+    slug: 'silver-buttons',
     category: 'men',
-    nameEN: 'Heritage Curb Bracelet',
+    nameEN: 'Silver Buttons',
     priceAED: 680,
     weightGrams: 34,
     purity: '925',
-    dimensions: '21cm × 8mm',
+    dimensions: '18mm × 18mm',
     finish: 'High Polish',
     sku: 'AH-MN-002',
     descriptionEN:
-      'Hand-finished solid 925 sterling silver curb bracelet featuring a flush-fit box clasp.',
+      'Hand-finished solid 925 sterling silver dress buttons crafted for bespoke tailoring and formal attire.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Men/Mens%20-%20Silver%20Buttons.png?updatedAt=1796218541400',
       'https://ik.imagekit.io/chrommystudios/Men/Mens%20-%20Silver%20Buttons.png?updatedAt=1796218541400',
@@ -168,17 +168,17 @@ export const products: Product[] = [
   },
   {
     id: 'men-3',
-    slug: 'architectural-box-chain',
+    slug: 'mens-silver-ring',
     category: 'men',
-    nameEN: 'Architectural Box Chain',
+    nameEN: 'Silver Ring',
     priceAED: 820,
     weightGrams: 42,
     purity: '925',
-    dimensions: '55cm × 4.5mm',
+    dimensions: '8mm Band',
     finish: 'Oxidized Satin',
     sku: 'AH-MN-003',
     descriptionEN:
-      'Precision-linked Venetian box chain in heavy 925 sterling silver with subtle oxidized depth.',
+      'Architectural solid 925 sterling silver signet ring with clean bevelled edges and subtle oxidized depth.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Men/Mens%20-%20Rings.png?updatedAt=1796218880894',
       'https://ik.imagekit.io/chrommystudios/Men/Mens%20-%20Rings.png?updatedAt=1796218880894',
@@ -190,9 +190,9 @@ export const products: Product[] = [
   // ── WOMEN (3) ────────────────────────────────────────────────────────────────
   {
     id: 'women-1',
-    slug: 'crescent-solitaire-necklace',
+    slug: 'silver-necklace',
     category: 'women',
-    nameEN: 'Crescent Solitaire Necklace',
+    nameEN: 'Silver Necklace',
     priceAED: 760,
     weightGrams: 16,
     purity: '925',
@@ -200,7 +200,7 @@ export const products: Product[] = [
     finish: 'Mirror Rhodium',
     sku: 'AH-WM-001',
     descriptionEN:
-      'Minimalist crescent silhouette suspended from a fine 925 sterling chain, finished in luminous rhodium.',
+      'Graceful 925 sterling silver necklace finished in luminous rhodium for effortless everyday and evening elegance.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Women/Women%20-%20Necklace.png?updatedAt=1796219689961',
       'https://ik.imagekit.io/chrommystudios/Women/Women%20-%20Necklace.png?updatedAt=1796219689961',
@@ -210,17 +210,17 @@ export const products: Product[] = [
   },
   {
     id: 'women-2',
-    slug: 'filigree-drop-earrings',
+    slug: 'silver-studs',
     category: 'women',
-    nameEN: 'Filigree Drop Earrings',
+    nameEN: 'Silver Studs',
     priceAED: 490,
     weightGrams: 11,
     purity: '925',
-    dimensions: '38mm × 14mm',
+    dimensions: '12mm × 12mm',
     finish: 'Hand-Engraved Polish',
     sku: 'AH-WM-002',
     descriptionEN:
-      'Delicate mashrabiya-inspired silver drop earrings balanced for weightless evening wear.',
+      'Delicate 925 sterling silver stud earrings balanced for weightless daily and evening wear.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Women/Women%20-%20Studs.png?updatedAt=1796220392603',
       'https://ik.imagekit.io/chrommystudios/Women/Women%20-%20Studs.png?updatedAt=1796220392603',
@@ -230,17 +230,17 @@ export const products: Product[] = [
   },
   {
     id: 'women-3',
-    slug: 'sculpted-silver-bangle-set',
+    slug: 'womens-silver-ring',
     category: 'women',
-    nameEN: 'Sculpted Silver Bangle Set',
+    nameEN: 'Silver Ring',
     priceAED: 920,
-    weightGrams: 38,
+    weightGrams: 14,
     purity: '925',
-    dimensions: '62mm Inner Diameter',
+    dimensions: '4mm Band',
     finish: 'Satin & Mirror Edge',
     sku: 'AH-WM-003',
     descriptionEN:
-      'Matched pair of architectural sterling silver bangles with contrasting satin faces and bevelled edges.',
+      'Sculpted 925 sterling silver ring with contrasting satin faces and mirror-polished bevelled edges.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Women/Women%20-%20Rings.png?updatedAt=1796220392991',
       'https://ik.imagekit.io/chrommystudios/Women/Women%20-%20Rings.png?updatedAt=1796220392991',
@@ -252,17 +252,17 @@ export const products: Product[] = [
   // ── POOJA (3) ────────────────────────────────────────────────────────────────
   {
     id: 'pooja-1',
-    slug: 'royal-silver-pooja-thali',
+    slug: 'saraswathy-statue',
     category: 'pooja',
-    nameEN: 'Royal Silver Pooja Thali',
+    nameEN: 'Saraswathy Statue',
     priceAED: 1650,
     weightGrams: 110,
-    purity: '925',
-    dimensions: '200mm × 18mm',
+    purity: '999',
+    dimensions: '110mm × 85mm',
     finish: 'Repoussé & Mirror',
     sku: 'AH-PJ-001',
     descriptionEN:
-      'Hand-embossed 925 sterling silver ceremonial thali featuring lotus border artistry.',
+      'Fine silver sculpted Goddess Saraswathy devotional statue with intricate traditional iconography.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Pooja/Pooja%20-%20Saraswathy%20Statue.png?updatedAt=1796221201255',
       'https://ik.imagekit.io/chrommystudios/Pooja/Pooja%20-%20Saraswathy%20Statue.png?updatedAt=1796221201255',
@@ -272,17 +272,17 @@ export const products: Product[] = [
   },
   {
     id: 'pooja-2',
-    slug: 'lotus-twin-diya-set',
+    slug: 'mahalaxmi-statue',
     category: 'pooja',
-    nameEN: 'Lotus Twin Diya Set',
+    nameEN: 'Mahalaxmi Statue',
     priceAED: 980,
-    weightGrams: 56,
-    purity: '925',
-    dimensions: '75mm × 40mm (each)',
+    weightGrams: 95,
+    purity: '999',
+    dimensions: '105mm × 80mm',
     finish: 'Mirror Polish',
     sku: 'AH-PJ-002',
     descriptionEN:
-      'Matched pair of solid sterling silver lotus oil lamps crafted for daily prayer and festive illumination.',
+      'Fine silver sculpted Goddess Mahalaxmi idol crafted for daily worship and festive occasions.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Pooja/Pooja%20-%20Mahalaxmi%20statue.png?updatedAt=1796221201203',
       'https://ik.imagekit.io/chrommystudios/Pooja/Pooja%20-%20Mahalaxmi%20statue.png?updatedAt=1796221201203',
@@ -292,9 +292,9 @@ export const products: Product[] = [
   },
   {
     id: 'pooja-3',
-    slug: 'lakshmi-ganesh-silver-idol',
+    slug: 'ganesha-statue',
     category: 'pooja',
-    nameEN: 'Lakshmi-Ganesh Silver Idol',
+    nameEN: 'Ganesha Statue',
     priceAED: 2400,
     weightGrams: 165,
     purity: '999',
@@ -302,7 +302,7 @@ export const products: Product[] = [
     finish: 'Antique & Bright',
     sku: 'AH-PJ-003',
     descriptionEN:
-      'Fine 999 silver sculpted devotional idol pair with intricate traditional iconography and velvet presentation box.',
+      'Fine 999 silver sculpted Lord Ganesha devotional statue with intricate traditional detailing and velvet presentation box.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Pooja/Pooja%20-%20Ganesha%20statue.png?updatedAt=1796221201222',
       'https://ik.imagekit.io/chrommystudios/Pooja/Pooja%20-%20Ganesha%20statue.png?updatedAt=1796221201222',
@@ -314,17 +314,17 @@ export const products: Product[] = [
   // ── NOVELTIES (3) ────────────────────────────────────────────────────────────
   {
     id: 'novelty-1',
-    slug: 'executive-silver-pen',
+    slug: 'silver-tumblers',
     category: 'novelties',
-    nameEN: 'Executive Silver Pen',
+    nameEN: 'Silver Tumblers',
     priceAED: 850,
     weightGrams: 48,
     purity: '925',
-    dimensions: '138mm × 11mm',
-    finish: 'Guilloché Barley',
+    dimensions: '95mm × 72mm',
+    finish: 'Mirror Polish',
     sku: 'AH-NV-001',
     descriptionEN:
-      'Weighted 925 sterling silver rollerball pen with engine-turned guilloché barrel and precision twist mechanism.',
+      'Weighted 925 sterling silver tumblers crafted with a smooth mirror finish for refined hospitality and gifting.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Novelties/Novelties%20-%20Tumblers.png?updatedAt=1796221650664',
       'https://ik.imagekit.io/chrommystudios/Novelties/Novelties%20-%20Tumblers.png?updatedAt=1796221650664',
@@ -334,17 +334,17 @@ export const products: Product[] = [
   },
   {
     id: 'novelty-2',
-    slug: 'engraved-silver-card-holder',
+    slug: 'silver-lamp',
     category: 'novelties',
-    nameEN: 'Engraved Silver Card Holder',
+    nameEN: 'Silver Lamp',
     priceAED: 640,
     weightGrams: 54,
     purity: '925',
-    dimensions: '94mm × 60mm × 8mm',
+    dimensions: '140mm × 80mm',
     finish: 'Brushed Satin',
     sku: 'AH-NV-002',
     descriptionEN:
-      'Slim architectural business card case crafted in solid sterling silver with concealed magnetic closure.',
+      'Architectural sterling silver ceremonial lamp crafted with balanced proportions and luminous polish.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Novelties/Novelties%20-%20Lamp.png?updatedAt=1796221922936',
       'https://ik.imagekit.io/chrommystudios/Novelties/Novelties%20-%20Lamp.png?updatedAt=1796221922936',
@@ -354,17 +354,17 @@ export const products: Product[] = [
   },
   {
     id: 'novelty-3',
-    slug: 'miniature-burj-khalifa',
+    slug: 'silver-cups',
     category: 'novelties',
-    nameEN: 'Miniature Burj Khalifa',
+    nameEN: 'Silver Cups',
     priceAED: 2950,
     weightGrams: 220,
     purity: '925',
-    dimensions: '185mm × 65mm Base',
+    dimensions: '85mm × 70mm',
     finish: 'Architectural Mirror',
     sku: 'AH-NV-003',
     descriptionEN:
-      'Collector-grade scale sculpture of Dubai’s iconic spire cast in solid 925 sterling silver on a black marble plinth.',
+      'Collector-grade solid 925 sterling silver cups crafted with refined silhouette and mirror-polished finish.',
     images: [
       'https://ik.imagekit.io/chrommystudios/Novelties/Novelties%20-%20Cups.png?updatedAt=1796222310524',
       'https://ik.imagekit.io/chrommystudios/Novelties/Novelties%20-%20Cups.png?updatedAt=1796222310524',
