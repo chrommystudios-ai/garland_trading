@@ -99,7 +99,7 @@ export default function DepthCarousel({
   cardWidth = 300,
   cardHeight = 380,
   radius = 18,
-  tint = '#05060a',
+  tint = '#06132E',
   depth = 220,
   spread = 90,
   tilt = 22,

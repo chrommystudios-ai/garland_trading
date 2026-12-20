@@ -11,6 +11,7 @@ export default {
         'fg-secondary': 'var(--fg-secondary)',
         'fg-muted': 'var(--fg-muted)',
         'fg-on-dark': 'var(--fg-on-dark)',
+        'fg-on-primary': 'var(--fg-on-primary)',
         'accent-blue': 'var(--accent-blue)',
         'accent-pink': 'var(--accent-pink)',
         line: 'var(--line)',

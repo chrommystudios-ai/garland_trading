@@ -154,7 +154,7 @@ export default function CategoryPage({ slug }: CategoryPageProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.16 }}
-                className="absolute end-0 top-full z-30 mt-2 min-w-[220px] border hairline bg-bg-card py-1 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+                className="absolute end-0 top-full z-30 mt-2 min-w-[220px] border hairline bg-bg-card py-1 shadow-[0_24px_60px_rgba(4,12,31,0.65)]"
               >
                 {sortOptions.map((option) => {
                   const selected = option.value === sortBy;

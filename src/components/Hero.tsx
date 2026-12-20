@@ -9,19 +9,11 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-[100svh] overflow-hidden pt-16">
-      <div className="absolute inset-0 bg-[#070709]">
+      <div className="absolute inset-0 bg-bg-primary">
         <img
-          src="/hero.png"
+          src="/hero.webp"
           alt=""
           className="h-full w-full object-cover object-[70%_center] sm:object-center"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,9,0.1)_0%,rgba(7,7,9,0.3)_42%,rgba(7,7,9,0.92)_100%)] md:hidden"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(7,7,9,0.72)_0%,rgba(7,7,9,0.36)_34%,rgba(7,7,9,0.08)_68%,transparent_100%)] md:block"
           aria-hidden="true"
         />
       </div>
@@ -51,7 +43,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.36, ease: EASE }}
-            className="mt-6 max-w-sm text-sm leading-relaxed text-zinc-300 md:mt-8"
+            className="mt-6 max-w-sm text-sm leading-relaxed text-fg-secondary md:mt-8"
           >
             Discover thoughtfully crafted sterling silver jewellery, timeless collections and distinctive silver creations from Sharjah.
           </motion.p>

@@ -7,7 +7,7 @@ interface SilverImageProps {
 }
 
 const FALLBACK_SVG =
-  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"%3E%3Crect width="800" height="1000" fill="%23FAF6EE"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%237A839A" font-family="Jost%2C sans-serif" font-size="18" letter-spacing="6"%3EGARLAND TRADING%3C/text%3E%3C/svg%3E';
+  'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"%3E%3Crect width="800" height="1000" fill="%23102552"/%3E%3Ctext x="50%25" y="50%25" dominant-baseline="middle" text-anchor="middle" fill="%2396AACB" font-family="Jost%2C sans-serif" font-size="18" letter-spacing="6"%3EGARLAND TRADING%3C/text%3E%3C/svg%3E';
 
 export default function SilverImage({ src, alt, className = '' }: SilverImageProps) {
   const [loaded, setLoaded] = useState(false);

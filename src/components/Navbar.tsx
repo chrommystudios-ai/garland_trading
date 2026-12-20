@@ -97,7 +97,7 @@ export default function Navbar() {
       {searchFocused && searchQuery.trim() !== '' && (
         <div
           onWheel={(event) => event.stopPropagation()}
-          className="absolute top-full start-0 end-0 z-50 mt-2 max-h-[60vh] overflow-y-auto overscroll-contain border hairline bg-bg-card shadow-[0_24px_60px_rgba(20,33,61,0.18)]"
+          className="absolute top-full start-0 end-0 z-50 mt-2 max-h-[60vh] overflow-y-auto overscroll-contain border hairline bg-bg-card shadow-[0_24px_60px_rgba(4,12,31,0.65)]"
           aria-live="polite"
         >
           {searchResults.length === 0 ? (

@@ -453,7 +453,7 @@ export default function FlexCarousel({
         uReady: { value: 0 },
         uShift: { value: 0 },
         uDpr: { value: 1 },
-        uPlaceholder: { value: [0.08, 0.08, 0.09] },
+        uPlaceholder: { value: [0.063, 0.145, 0.322] },
       },
     });
     cardProgram.setBlendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -555,7 +555,7 @@ export default function FlexCarousel({
         loaded: false,
         failed: false,
         ready: 0,
-        color: [0.08, 0.08, 0.09],
+        color: [0.063, 0.145, 0.322],
         image: [1, 1],
         dispose: () => {},
       };
@@ -585,7 +585,7 @@ export default function FlexCarousel({
             slot.color = [avg[0] / 64 / 255, avg[1] / 64 / 255, avg[2] / 64 / 255];
           }
         } catch {
-          slot.color = [0.08, 0.08, 0.09];
+          slot.color = [0.063, 0.145, 0.322];
         }
         slot.loaded = true;
         dirty = true;

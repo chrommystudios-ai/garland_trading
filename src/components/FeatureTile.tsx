@@ -35,7 +35,7 @@ export default function FeatureTile({ category }: FeatureTileProps) {
         className="pointer-events-none absolute inset-0 z-[2] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background:
-            'radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 209, 217, 0.09), transparent 65%)',
+            'radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(207, 220, 235, 0.12), transparent 65%)',
         }}
       />
 
@@ -62,10 +62,16 @@ export default function FeatureTile({ category }: FeatureTileProps) {
         />
       </motion.div>
 
+      {/* Lift dark studio shadows into theme blue while preserving silver highlights */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[#06132E] mix-blend-lighten"
+      />
+
       {/* Legibility gradient over the image */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(7,7,9,0.72)_0%,rgba(7,7,9,0.18)_45%,rgba(7,7,9,0.6)_100%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(6,19,46,0.78)_0%,rgba(6,19,46,0.22)_45%,rgba(6,19,46,0.68)_100%)]"
       />
     </Link>
   );

@@ -51,7 +51,7 @@ const EXITS: Partial<Record<StackLayout, Vec2>> = {
   cascade: [0.8, 0.6],
   deck: [0, 1],
 };
-const SHADOW = '0 14px 34px -10px rgba(0, 0, 0, 0.45), 0 3px 8px -2px rgba(0, 0, 0, 0.18)';
+const SHADOW = '0 14px 34px -10px rgba(4, 12, 31, 0.55), 0 3px 8px -2px rgba(4, 12, 31, 0.28)';
 const CLICK_SLOP = 6;
 const FLICK_SPEED = 650;
 const LEAN_SPEED = 1300;
