@@ -4,7 +4,7 @@ const EASE = [0.23, 1, 0.32, 1] as const;
 
 export default function Hero() {
   const scrollToCollection = () => {
-    document.getElementById('coins-bars')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('kids-collection')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -13,6 +13,8 @@ export default function Hero() {
         <img
           src="/hero.webp"
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover object-[70%_center] sm:object-center"
           aria-hidden="true"
         />

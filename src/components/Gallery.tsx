@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
 interface GalleryProps {
-  images: [string, string, string];
+  images: readonly string[];
   alt: string;
   onClose?: () => void;
 }
@@ -14,11 +14,17 @@ export default function Gallery({ images, alt, onClose }: GalleryProps) {
   const [isZoomed, setIsZoomed] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
+  const hasMultiple = images.length > 1;
+  const safeIndex = activeIndex < images.length ? activeIndex : 0;
+  const currentImage = images[safeIndex] ?? images[0] ?? '';
+
   const handlePrev = () => {
+    if (!hasMultiple) return;
     setActiveIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
+    if (!hasMultiple) return;
     setActiveIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
@@ -36,11 +42,12 @@ export default function Gallery({ images, alt, onClose }: GalleryProps) {
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!hasMultiple) return;
     setTouchStartX(e.touches[0].clientX);
   };
 
   const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartX === null) return;
+    if (!hasMultiple || touchStartX === null) return;
     const diff = touchStartX - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 40) {
       if (diff > 0) handleNext();
@@ -61,9 +68,10 @@ export default function Gallery({ images, alt, onClose }: GalleryProps) {
       >
         <AnimatePresence mode="wait">
           <motion.img
-            key={activeIndex}
-            src={images[activeIndex]}
-            alt={`${alt} — ${activeIndex + 1}`}
+            key={currentImage}
+            src={currentImage}
+            alt={hasMultiple ? `${alt} — ${safeIndex + 1}` : alt}
+            decoding="async"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -91,22 +99,31 @@ export default function Gallery({ images, alt, onClose }: GalleryProps) {
         )}
       </div>
 
-      {/* 3 Small Thumbnails Beneath */}
-      <div className="flex items-center justify-center gap-3 mt-5">
-        {images.map((img, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => setActiveIndex(idx)}
-            aria-label={`Select image ${idx + 1}`}
-            className={`w-16 h-20 overflow-hidden border transition-opacity cursor-pointer ${
-              activeIndex === idx ? 'border-fg-primary opacity-100' : 'hairline opacity-50 hover:opacity-85'
-            }`}
-          >
-            <img src={img} alt={`${alt} thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
-          </button>
-        ))}
-      </div>
+      {/* Thumbnails (only when multiple images exist) */}
+      {hasMultiple && (
+        <div className="flex items-center justify-center gap-3 mt-5">
+          {images.map((img, idx) => (
+            <button
+              key={img}
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              aria-label={`Select image ${idx + 1}`}
+              aria-pressed={safeIndex === idx}
+              className={`w-16 h-20 overflow-hidden border transition-opacity cursor-pointer ${
+                safeIndex === idx ? 'border-fg-primary opacity-100' : 'hairline opacity-50 hover:opacity-85'
+              }`}
+            >
+              <img
+                src={img}
+                alt={`${alt} thumbnail ${idx + 1}`}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

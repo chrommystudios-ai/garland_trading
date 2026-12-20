@@ -14,7 +14,6 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, onSelect, view = 'medium' }: ProductCardProps) {
   const title = product.nameEN;
-
   const isMedium = view === 'medium';
 
   return (
@@ -35,26 +34,16 @@ export default function ProductCard({ product, onSelect, view = 'medium' }: Prod
         />
       </motion.div>
 
-      <div className="flex flex-col gap-1.5 pt-5">
+      <div className="flex flex-col gap-2.5 pt-4">
         <h3
-          className={`font-[var(--font-serif)] text-fg-primary ${
-            isMedium ? 'text-xl' : 'text-2xl'
+          className={`font-[var(--font-serif)] text-fg-primary leading-snug ${
+            isMedium ? 'text-lg sm:text-xl' : 'text-2xl'
           }`}
         >
           {title}
         </h3>
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-fg-muted">
-          <span>
-            {product.weightGrams ? `${product.weightGrams} g · ` : ''}
-            {product.purity}
-          </span>
-          <span className="text-fg-primary">
-            {product.priceAED !== null
-              ? `AED ${product.priceAED.toLocaleString()}`
-              : 'Upon Request'}
-          </span>
-        </div>
-        <div className="pt-2">
+
+        <div>
           <button
             type="button"
             onClick={(e) => {

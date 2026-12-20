@@ -5,12 +5,12 @@ import 'leaflet/dist/leaflet.css';
 import './ShowroomMap.css';
 import { BRAND_CONFIG } from '../config/brand';
 
-const SHOWROOM = { lat: 25.3392, lng: 55.3877 };
+const SHOWROOM = BRAND_CONFIG.showroomCoordinates;
 
 const TILE_URL = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 const TILE_ATTRIBUTION = '&copy; OpenStreetMap contributors';
 
-const showroomIcon = L.divIcon({
+const showroomIcon: L.DivIcon = L.divIcon({
   className: 'showroom-marker-icon',
   html: '<span class="showroom-marker__pulse"></span><span class="showroom-marker__dot"></span>',
   iconSize: [40, 40],
@@ -18,14 +18,20 @@ const showroomIcon = L.divIcon({
   popupAnchor: [0, -22],
 });
 
-function MapResize() {
+function MapResize(): null {
   const map = useMap();
 
   useEffect(() => {
     const container = map.getContainer();
-    const invalidate = () => map.invalidateSize();
+    const invalidate = (): void => {
+      map.invalidateSize();
+    };
 
     invalidate();
+    if (typeof ResizeObserver === 'undefined') {
+      return undefined;
+    }
+
     const observer = new ResizeObserver(invalidate);
     observer.observe(container);
 
@@ -55,7 +61,12 @@ export default function ShowroomMap() {
         maxZoom={19}
       />
 
-      <Marker position={[SHOWROOM.lat, SHOWROOM.lng]} icon={showroomIcon}>
+      <Marker
+        position={[SHOWROOM.lat, SHOWROOM.lng]}
+        icon={showroomIcon}
+        title={name}
+        alt={`${name} showroom location`}
+      >
         <Popup>
           <div className="showroom-popup">
             <p className="showroom-popup__eyebrow">Showroom</p>

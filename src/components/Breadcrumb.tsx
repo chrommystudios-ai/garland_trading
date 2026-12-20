@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-interface BreadcrumbItem {
+export interface BreadcrumbItem {
   label: string;
   href?: string;
 }
@@ -12,14 +12,16 @@ export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
-            <li key={item.label} className="flex items-center gap-2">
-              {idx > 0 && <span>/</span>}
+            <li key={`${item.label}-${idx}`} className="flex items-center gap-2">
+              {idx > 0 && <span aria-hidden="true">/</span>}
               {item.href && !isLast ? (
                 <Link to={item.href} className="hover:text-accent-blue transition-colors">
                   {item.label}
                 </Link>
               ) : (
-                <span className="text-fg-primary">{item.label}</span>
+                <span aria-current={isLast ? 'page' : undefined} className="text-fg-primary">
+                  {item.label}
+                </span>
               )}
             </li>
           );

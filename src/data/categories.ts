@@ -1,40 +1,80 @@
-import type { CategoryInfo } from '../types/product';
+import type {
+  CategoryInfo,
+  CategorySlug,
+  KidsSubcategorySlug,
+  SubcategoryInfo,
+} from '../types/product';
 
-export const categories: CategoryInfo[] = [
+export const categories: readonly CategoryInfo[] = [
   {
-    slug: 'coins',
+    slug: 'kids',
     index: '01',
-    nameEN: 'Coins',    subtitleEN: 'Minted 999 Fine Silver',    descriptionEN:
-      'Commemorative and investment-grade 999 fine silver coins struck with architectural Dubai motifs.',    image: 'https://ik.imagekit.io/chrommystudios/coin.jpeg',
+    nameEN: 'Kids',
+    subtitleEN: 'Heirloom 925 Sterling Silver',
+    descriptionEN:
+      'Hallmarked 925 sterling silver bangles, bracelets, kaappus, kadas, and payals crafted for childhood milestones and cherished gifting.',
+    image: '/kids/baby-bangles/meenakari-floral-baby-bangles-19g.webp',
+  },
+] as const;
+
+export const kidsSubcategories: readonly SubcategoryInfo[] = [
+  {
+    slug: 'baby-bangles',
+    index: '01',
+    nameEN: 'Baby Bangles',
+    subtitleEN: 'Adjustable, Enamel & Nazariya',
+    descriptionEN:
+      'Lightweight adjustable charm bangles, protective black-bead nazariya pairs, and sculpted heirloom designs in 925 sterling silver.',
+    image: '/kids/baby-bangles/meenakari-floral-baby-bangles-19g.webp',
   },
   {
-    slug: 'bars',
+    slug: 'baby-bracelets',
     index: '02',
-    nameEN: 'Bars',    subtitleEN: 'Assay Certified Bullion',    descriptionEN:
-      'Precision-minted and cast 999 fine silver bullion bars sealed with individual assay certification.',    image: 'https://ik.imagekit.io/chrommystudios/bar.jpeg',
+    nameEN: 'Baby Bracelets',
+    subtitleEN: 'Fine Chain & Charm Links',
+    descriptionEN:
+      'Delicate sterling silver link chains and black-bead wristlets finished with child-safe clasps and playful enamel accents.',
+    image: '/kids/baby-bracelets/baby-bracelet-01.webp',
   },
   {
-    slug: 'men',
+    slug: 'baby-kaappu',
     index: '03',
-    nameEN: 'Men',    subtitleEN: 'Architectural Sterling',    descriptionEN:
-      'Sculpted 925 sterling silver cufflinks, bracelets, and chains engineered with quiet restraint.',    image: 'https://ik.imagekit.io/chrommystudios/Men/MEN%20Thumbnail.png?updatedAt=1796217849388',
+    nameEN: 'Baby Kaappu',
+    subtitleEN: 'Traditional Smooth Silver',
+    descriptionEN:
+      'Classic South Indian smooth sterling silver baby kaappus formed with rounded ball terminals for gentle everyday wear.',
+    image: '/kids/baby-kaappu/baby-kaappu-10g.webp',
   },
   {
-    slug: 'women',
+    slug: 'baby-kada',
     index: '04',
-    nameEN: 'Women',    subtitleEN: 'Luminous Form',    descriptionEN:
-      'Fluid sterling silver necklaces, filigree earrings, and sculpted bangles crafted for effortless poise.',    image: 'https://ik.imagekit.io/chrommystudios/Women/Women%20-%20Thumbnail.png?updatedAt=1796219691659',
+    nameEN: 'Baby Kada',
+    subtitleEN: 'Solid Punjabi & Plain Kadas',
+    descriptionEN:
+      'Beveled Punjabi kadas and smooth open-cuff plain baby kadas forged in hallmarked 925 sterling silver.',
+    image: '/kids/baby-kada/baby-punjabi-kada-9g.webp',
   },
   {
-    slug: 'pooja',
+    slug: 'baby-payal',
     index: '05',
-    nameEN: 'Pooja',    subtitleEN: 'Sacred Silverware',    descriptionEN:
-      'Heirloom-grade sterling silver thalis, diyas, and sacred idols crafted for devotion and auspicious gifting.',    image: 'https://ik.imagekit.io/chrommystudios/Pooja/Pooja%20-%20Thumnail.png?updatedAt=1796221253013',
+    nameEN: 'Baby Payal',
+    subtitleEN: 'Ghungroo, Rope & Bead Anklets',
+    descriptionEN:
+      'Traditional silver baby anklets spanning softly chiming ghungroo pairs, braided rope cuffs, and adjustable black-bead payals.',
+    image: '/kids/baby-payal/ghungroo-black-bead-baby-payal-16g.webp',
   },
-  {
-    slug: 'novelties',
-    index: '06',
-    nameEN: 'Novelties',    subtitleEN: 'Collector Objects',    descriptionEN:
-      'Bespoke desk objects, executive pens, and architectural Dubai miniatures forged in solid silver.',    image: 'https://ik.imagekit.io/chrommystudios/Novelties/Novelties%20-%20Thumbnail.jpeg?updatedAt=1796221649110',
-  },
-];
+] as const;
+
+export function isKidsSubcategorySlug(value: string): value is KidsSubcategorySlug {
+  return kidsSubcategories.some((sub) => sub.slug === value);
+}
+
+export function getCategoryBySlug(slug: CategorySlug | string): CategoryInfo | undefined {
+  return categories.find((cat) => cat.slug === slug);
+}
+
+export function getSubcategoryBySlug(
+  slug: KidsSubcategorySlug | string
+): SubcategoryInfo | undefined {
+  return kidsSubcategories.find((sub) => sub.slug === slug);
+}
